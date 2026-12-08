@@ -20,6 +20,14 @@ android {
 
     buildFeatures { buildConfig = true }
 
+    buildTypes {
+        // A minified release so the SDK's consumer ProGuard rules are exercised end to end.
+        release {
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -30,6 +38,18 @@ kotlin {
     compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
 }
 
+// The SDK: the library module when this project has one; else the AAR beside this folder (the SDK download has it); else Maven Central.
+// The version is signetVersion in gradle.properties.
+val signetVersion = providers.gradleProperty("signetVersion").get()
+val downloadedAar = rootProject.file("signet-android-$signetVersion.aar")
+
 dependencies {
-    implementation(project(":signet"))
+    when {
+        findProject(":signet") != null -> implementation(project(":signet"))
+        downloadedAar.exists() -> {
+            implementation(files(downloadedAar))
+            implementation("androidx.browser:browser:1.8.0") // the SDK's one dependency (the AAR file does not carry its POM)
+        }
+        else -> implementation("com.signetsentry:signet-android:$signetVersion")
+    }
 }

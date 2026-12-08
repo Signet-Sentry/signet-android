@@ -7,16 +7,22 @@ Requires Android API 24 or later. MIT licence (`LICENSE`). It never reads the ad
 
 ## Install
 
-Gradle: `implementation("com.signetsentry:signet-android:0.2.0")`.
+Gradle, from Maven Central: `implementation("com.signetsentry:signet-android:0.3.0")`.
 
-Or include the `signet` module from the SDK download:
+Or use the AAR from the SDK download (https://signetsentry.com/downloads/signet-mobile-sdks.zip, `android/signet-android-0.3.0.aar`):
+copy it to your app's `libs/` folder and add it with the one library it needs.
 
 ```kotlin
-// settings.gradle.kts
-include(":signet"); project(":signet").projectDir = file("path/to/android/signet")
 // app/build.gradle.kts
-dependencies { implementation(project(":signet")) }
+dependencies {
+    implementation(files("libs/signet-android-0.3.0.aar"))
+    implementation("androidx.browser:browser:1.8.0")
+}
 ```
+
+`api/` lists the public API (declarations only). `sample/` is a small app that runs a test verification end to end
+(`./gradlew :sample:assembleDebug`): it builds against the AAR beside it when there is one (the SDK download), otherwise against Maven
+Central (the version is in `gradle.properties`).
 
 ## Collect a device profile
 
@@ -72,7 +78,8 @@ with `_` is not a valid scheme).
 
 - A random device id kept in app storage, out of backups (see `useDurableId`), and a hash of `ANDROID_ID`
 - Model, OS version, screen size, locale and timezone
-- Whether the app runs on an emulator or a rooted device
+- Build properties of the device (`Build.FINGERPRINT`, `MANUFACTURER`, `BRAND`, `DEVICE`, `PRODUCT`, `HARDWARE`, `BOARD`, `TAGS`)
+- Whether certain system files are present, whether the app is debuggable, and the package that installed it
 - Never: AAID, location, or anything the person types
 
 Guide: https://signetsentry.com/sdks
