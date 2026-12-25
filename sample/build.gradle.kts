@@ -48,7 +48,9 @@ dependencies {
         findProject(":signet") != null -> implementation(project(":signet"))
         downloadedAar.exists() -> {
             implementation(files(downloadedAar))
-            implementation("androidx.browser:browser:1.8.0") // the SDK's one dependency (the AAR file does not carry its POM)
+            // The SDK's dependencies: the AAR file does not carry its POM.
+            implementation("androidx.browser:browser:1.8.0")
+            implementation("com.google.android.gms:play-services-auth-blockstore:16.4.0")
         }
         else -> implementation("com.signetsentry:signet-android:$signetVersion")
     }

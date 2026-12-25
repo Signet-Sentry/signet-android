@@ -14,17 +14,5 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <!-- presentVerification: receives com.signetsentry.sample://verified (the scheme listed in Verify settings, app_schemes). -->
-        <activity
-            android:name="com.signetsentry.SignetRedirectActivity"
-            android:exported="true"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="com.signetsentry.sample" android:host="verified" />
-            </intent-filter>
-        </activity>
     </application>
 </manifest>
