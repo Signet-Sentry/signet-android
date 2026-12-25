@@ -7,15 +7,15 @@ Requires Android API 24 or later. It never reads the advertising ID (AAID). [Lic
 
 ## Install
 
-Gradle, from Maven Central: `implementation("com.signetsentry:signet-android:1.1.0")`.
+Gradle, from Maven Central: `implementation("com.signetsentry:signet-android:1.1.1")`.
 
-Or use the AAR from the SDK download (https://signetsentry.com/downloads/signet-mobile-sdks.zip, `android/signet-android-1.1.0.aar`):
+Or use the AAR from the SDK download (https://signetsentry.com/downloads/signet-mobile-sdks.zip, `android/signet-android-1.1.1.aar`):
 copy it to your app's `libs/` folder and add it with the two libraries it needs.
 
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation(files("libs/signet-android-1.1.0.aar"))
+    implementation(files("libs/signet-android-1.1.1.aar"))
     implementation("androidx.browser:browser:1.8.0")
     implementation("com.google.android.gms:play-services-auth-blockstore:16.4.0")
 }
@@ -49,7 +49,8 @@ on the phone's Backup setting. It needs Google Play services and adds `com.googl
 `useDrmId` (default `true`, off with `useDurableId`) sends a hash of the device's DRM id, made for your app alone.
 `allowLocation` (default `true`): when your app already holds location permission, send the newest position the device already has
 (no older than 15 minutes), so the answer's `proximity` can say which area it is in (an ID; Signet keeps no position). The SDK never
-asks for the permission or requests location updates. Set `false` to send none. Because it is on by default,
+asks for the permission or requests location updates. Set `false` to read no location at all. (Before 1.1.1, `false` stopped the
+position, but while your app held the permission the last known location was still read, to tell whether it was a mock one.) Because it is on by default,
 declare it in Google Play's Data safety form (precise location, shared with a third party, for fraud prevention) and check that Play's
 rules let you use the permission you already hold for that; otherwise set `allowLocation = false`.
 `integrityToken` adds a Play Integrity token; turn attestation on for your account too, in the dashboard, Products → Devices → Mobile app attestation.
@@ -149,8 +150,8 @@ with `_` is not a valid scheme).
   the screen is shared, whether a call is in progress (never who or what), whether a VPN or proxy is in use, battery and screen lock
   state, the SIM and network country, the number of the user profile, and how long ago the app was installed and the phone was set up
 - While a session is watched (see above), the same facts again when one of them changes
-- Only with permissions your app already holds: whether the last known location was a mock one and, unless `allowLocation` is
-  `false`, that location with its accuracy and age, which Signet turns into an area ID and does not keep (location permission; declare it in
+- Only with permissions your app already holds, and unless `allowLocation` is `false`: whether the last known location was a mock one,
+  and that location with its accuracy and age, which Signet turns into an area ID and does not keep (location permission; declare it in
   Play's Data safety form as precise location shared with a third party, or turn it off); and
   network settings (`ACCESS_NETWORK_STATE`). The SDK asks for no permission
 - Never: AAID, or anything the person types
